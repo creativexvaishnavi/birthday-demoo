@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Birthday Sanskriti | By Vaishnavi</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --blush: #FAD4D4;
+            --rose-gold: #E0BFB8;
+            --lavender: #E6E6FA;
+            --cream: #FFFDF5;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #f4c4c4; border-radius: 10px; }
+
+        /* Aurora Background */
+        .aurora {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, rgba(255,182,193,0.4) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(230,230,250,0.5) 0%, transparent 45%),
+                        linear-gradient(to bottom, #ffffff, #fff0f5);
+            pointer-events: none;
+        }
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+        }
+
+        /* Floating Petals */
+        .petal {
+            position: fixed;
+            color: #FFB6C1;
+            opacity: 0.6;
+            z-index: -1;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(240, 182, 182, 0.2);
+        }
+        
+        .chat-bubble {
+            max-width: 75%;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Typewriter Cursor */
+        .cursor::after {
+            content: '|';
+            display: inline-block;
+            animation: blink 1s infinite;
+            color: #E0BFB8;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* Secret Heart Overlay */
+        .secret-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 90;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="text-stone-700">
+
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center">
+        <h1 id="loader-text-1" class="text-rose-100 text-3xl md:text-4xl font-playfair italic tracking-wider opacity-0">A Little Surprise...</h1>
+        <p id="loader-text-2" class="text-rose-300/70 mt-8 text-lg opacity-0">Made with Love by Vaishnavi ❤️</p>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="aurora">
+        <div class="aurora-blob w-96 h-96 bg-rose-200 top-0 left-1/4"></div>
+        <div class="aurora-blob w-[500px] h-[500px] bg-violet-200 bottom-0 right-1/4"></div>
+    </div>
+
+    <!-- Music Player -->
+    <div id="music-btn" class="fixed top-6 right-6 z-50 glass p-3 rounded-full cursor-pointer hover:scale-110 transition-transform">
+        <i data-lucide="play" class="w-5 h-5 text-rose-500" id="music-icon"></i>
+    </div>
+    <audio id="bg-music" loop>
+        <!-- Replace with your actual audio file -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full flex flex-col items-center justify-center z-10 px-6 text-center">
+        <motion.h1 class="text-5xl md:text-8xl font-playfair text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-rose-500 to-violet-400 mb-6 leading-tight hero-anim">
+            Happy 20th Birthday,<br>Sanskriti 🎂
+        </motion.h1>
+        <p class="max-w-xl text-lg md:text-xl text-stone-600 leading-relaxed mb-10 hero-anim">
+            "Ek random message se shuru hui friendship... Aaj meri life ki sabse beautiful story ban chuki hai."
+        </p>
+        <button id="open-surprise" class="px-10 py-4 bg-gradient-to-r from-rose-400 to-violet-400 text-white rounded-full font-medium text-lg shadow-xl shadow-rose-300/50 hover:scale-105 transition-transform hero-anim">
+            💝 Open Your Surprise
+        </button>
+    </section>
+
+    <!-- OUR STORY SECTION -->
+    <section id="story" class="relative z-10 py-32 px-6 md:px-20">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Chapter 1 -->
+            <div class="story-block mb-40 flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <span class="text-rose-400 tracking-widest text-sm uppercase">🌧️ Chapter 1 – Lockdown (2020)</span>
+                    <h2 class="text-4xl md:text-5xl font-playfair text-stone-800 mt-3 mb-6">The Random 'Hii'</h2>
+                    <p class="text-lg leading-relaxed mb-8">2020... Poora world ruk gaya tha. Schools band the. Sab apne gharon mein the. Aur hum bhi. Ek din phone pe ek notification aaya. "Hii..." Bas ek simple message. Na koi expectation. Na koi plan. Na hi pata tha ki ye message meri life ka itna important part ban jayega. Hum dono Class 9 mein the. Pehle kabhi kabhi baat hoti thi. Phir daily. Phir bina baat kiye din complete hi nahi hota tha.</p>
+                    <div class="space-y-3 mb-8">
+                        <div class="flex justify-start"><div class="chat-bubble bg-white text-stone-700 rounded-bl-none">Hii</div></div>
+                        <div class="flex justify-end"><div class="chat-bubble bg-rose-200 text-stone-800 rounded-br-none">Hii 😂</div></div>
+                        <div class="flex justify-start"><div class="chat-bubble bg-white text-stone-700 rounded-bl-none">Kya kar rahi ho?</div></div>
+                        <div class="flex justify-end"><div class="chat-bubble bg-rose-200 text-stone-800 rounded-br-none">Kuch nahi.</div></div>
+                    </div>
+                    <p class="text-xl font-playfair italic text-rose-400">Aur wahi "kuch nahi" wali baatein... Kab ghanto ki conversations ban gayi... Pata hi nahi chala. Slowly... Tum meri habit ban gayi. Phir... Meri best friend.</p>
+                </div>
+                <div class="w-full md:w-1/2 flex justify-center">
+                    <div class="w-72 h-72 rounded-full bg-gradient-to-br from-rose-100 to-violet-100 flex items-center justify-center shadow-2xl shadow-rose-100">
+                        <span class="text-8xl font-playfair text-rose-300/50">2020</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="story-block mb-40 flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <span class="text-rose-400 tracking-widest text-sm uppercase">🌸 Chapter 2 – First Meeting</span>
+                    <h2 class="text-4xl md:text-5xl font-playfair text-stone-800 mt-3 mb-6">15 February 2021</h2>
+                    <p class="text-lg leading-relaxed mb-8">Hamari first offline meeting. School. Sach bolu... Thodi nervous thi. Soch rahi thi... "Online toh itni baat karte hain... Pata nahi saamne milke awkward lagega ya nahi." Lekin... Jaise hi tum saamne aayi... Sab normal lagne laga. Aisa laga hi nahi ki pehli baar mil rahe hain. Aisa laga... Jaise hum toh pehle se hi best friends the.</p>
+                    <div class="space-y-3 mb-8">
+                        <div class="flex justify-start"><div class="chat-bubble bg-white text-stone-700 rounded-bl-none">Finally mil hi gaye.</div></div>
+                        <div class="flex justify-end"><div class="chat-bubble bg-rose-200 text-stone-800 rounded-br-none">Haan yaar.</div></div>
+                    </div>
+                    <p class="text-xl font-playfair italic text-rose-400">Aur phir... Ek smile. Ek hasi. Aur ek memory... Jo kabhi nahi bhoolungi.</p>
+                </div>
+                <div class="w-full md:w-1/2 flex justify-center">
+                    <div class="w-72 h-72 rounded-full bg-gradient-to-br from-violet-100 to-rose-100 flex items-center justify-center shadow-2xl shadow-rose-100">
+                        <span class="text-8xl font-playfair text-rose-300/50">2021</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="story-block mb-40 flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <span class="text-rose-400 tracking-widest text-sm uppercase">🌼 Chapter 3 – School Days</span>
+                    <h2 class="text-4xl md:text-5xl font-playfair text-stone-800 mt-3 mb-6">The Golden Era</h2>
+                    <p class="text-lg leading-relaxed mb-8">Uske baad school aur bhi beautiful lagne laga. Lunch together. Class mein baatein. Teachers ki daant. Random selfies. Bina reason ke hasi. Ek dusre ka wait karna. Har normal din... Ek beautiful memory ban gaya.</p>
+                    <div class="space-y-3 mb-8">
+                        <div class="flex justify-start"><div class="chat-bubble bg-white text-stone-700 rounded-bl-none">Ek aur selfie.</div></div>
+                        <div class="flex justify-end"><div class="chat-bubble bg-rose-200 text-stone-800 rounded-br-none">Pagal hai kya?</div></div>
+                        <div class="flex justify-start"><div class="chat-bubble bg-white text-stone-700 rounded-bl-none">Bas last wali.</div></div>
+                    </div>
+                    <p class="text-xl font-playfair italic text-rose-400">Aur woh last wali... Kabhi last hoti hi nahi thi.</p>
+                </div>
+                <div class="w-full md:w-1/2 flex justify-center">
+                    <div class="w-72 h-72 rounded-full bg-gradient-to-br from-rose-100 to-amber-50 flex items-center justify-center shadow-2xl shadow-rose-100">
+                        <span class="text-6xl font-playfair text-rose-300/50">School</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="story-block mb-40 flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <span class="text-rose-400 tracking-widest text-sm uppercase">🌸 Chapter 4 – Six Beautiful Years</span>
+                    <h2 class="text-4xl md:text-5xl font-playfair text-stone-800 mt-3 mb-6">Forever & Always</h2>
+                    <p class="text-lg leading-relaxed mb-8">2021... 2022... 2023... 2024... 2025... Aur aaj... 2026. Pure 6 saal. Hum badal gaye. Life badal gayi. Dreams badal gayi. Bahut log aaye. Bahut log chale gaye. Lekin... Ek cheez kabhi nahi badli. Hamari friendship. Aur honestly... Main chahti hu ki ye kabhi na badle.</p>
+                    <p class="text-xl font-playfair italic text-rose-400">Because you are my constant.</p>
+                </div>
+                <div class="w-full md:w-1/2 flex justify-center">
+                    <div class="w-72 h-72 rounded-full bg-gradient-to-br from-violet-100 to-rose-100 flex items-center justify-center shadow-2xl shadow-rose-100">
+                        <span class="text-8xl font-playfair text-rose-300/50">2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORY GALLERY WITH YOUR PHOTOS -->
+    <section class="relative z-10 py-32 px-6 md:px-20">
+        <h2 class="text-5xl text-center font-playfair text-stone-800 mb-20">Memory Gallery</h2>
+        <div class="columns-1 md:columns-3 gap-6 max-w-6xl mx-auto">
+            
+            <!-- Photo 1: Classroom Hug -->
+            <div class="mb-6 break-inside-avoid overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80 relative">
+                <img src="https://z-cdn-media.chatglm.cn/files/01fae2e7-23c3-4db2-8591-f7ee0dbb3ecb.jpg?auth_key=1885353397-5290bc0fb0d64c088048d48ae70ac333-0-9524508e52e9ca643363ddab78e3b4e7" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Classroom hug">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="text-white font-playfair text-xl italic">Classroom Diaries 🌼</p>
+                </div>
+            </div>
+            
+            <!-- Photo 2: Traditional Attire -->
+            <div class="mb-6 break-inside-avoid overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-96 relative">
+                <img src="https://z-cdn-media.chatglm.cn/files/a95b10ac-78b2-4d7a-b4bf-6d6b32fd1490.jpg?auth_key=1885353397-7d36ba0b5f8b4f449a3a0f3f49eb19b9-0-d0d36fe7462db5b1a5af70e6bfb4d0d9" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Festivals Together">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="text-white font-playfair text-xl italic">Festivals Together 🌸</p>
+                </div>
+            </div>
+            
+            <!-- Photo 3: Blue/Purple Selfie -->
+            <div class="mb-6 break-inside-avoid overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-72 relative">
+                <img src="https://z-cdn-media.chatglm.cn/files/905d880e-6724-45da-8554-a3f044ff9eb6.jpg?auth_key=1885353397-89f4d181a1fd4826bc0a1e5802587fe3-0-5b27c7841a5838fe3a39b857ca17ef49" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Indoor selfie">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="text-white font-playfair text-xl italic">Endless Selfies 📸</p>
+                </div>
+            </div>
+            
+            <!-- Photo 4: Close Interaction -->
+            <div class="mb-6 break-inside-avoid overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-96 relative">
+                <img src="https://z-cdn-media.chatglm.cn/files/7b0b7760-3c6d-43d3-9beb-ff6495cd4547.jpg?auth_key=1885353397-867cae5694d649ff9a17f1c36617491b-0-65d0bbbb3039f1916e08f3751e68237b" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Close interaction">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="text-white font-playfair text-xl italic">Candid Moments ✨</p>
+                </div>
+            </div>
+            
+            <!-- Photo 5: Mirror Selfie -->
+            <div class="mb-6 break-inside-avoid overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80 relative">
+                <img src="https://z-cdn-media.chatglm.cn/files/ef5307f3-1e99-47bc-8c6c-71a127a20f5f.jpg?auth_key=1885353397-db5a2a16b78c4bf2a228bba127048588-0-8fad9403ab4193b8db4eff7a16e9dbca" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Mirror selfie">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="text-white font-playfair text-xl italic">Shopping Diaries 🛍️</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 20 REASONS -->
+    <section id="reasons" class="relative z-10 py-32 px-6">
+        <h2 class="text-5xl text-center font-playfair text-stone-800 mb-20">20 Reasons Why You're Amazing</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto" id="reasons-grid">
+            <!-- Inserted via JS -->
+        </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="relative z-10 py-32 px-6 flex justify-center">
+        <div id="letter-card" class="bg-[#fffdf5] shadow-2xl shadow-stone-200 rounded-lg p-10 md:p-20 max-w-3xl border border-stone-100">
+            <h2 class="text-4xl font-playfair text-stone-800 mb-8 text-center">A Letter For You</h2>
+            <pre id="letter-text" class="font-sans text-stone-600 text-lg whitespace-pre-wrap leading-relaxed cursor"></pre>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CAKE -->
+    <section class="relative z-10 py-32 flex flex-col items-center">
+        <h2 class="text-5xl text-center font-playfair text-stone-800 mb-4">Make A Wish</h2>
+        <p class="text-stone-500 mb-12">Click the cake to blow the candles</p>
+        
+        <div id="cake-container" class="relative cursor-pointer w-64 h-48" onclick="blowCandles()">
+            <div class="absolute bottom-0 w-full h-32 bg-gradient-to-b from-rose-300 to-rose-400 rounded-t-lg rounded-b-xl shadow-xl"></div>
+            <div class="absolute bottom-24 w-full h-8 bg-rose-200 rounded-full"></div>
+            <div class="absolute bottom-20 w-full h-4 bg-rose-100"></div>
+            <div class="absolute bottom-32 w-full flex justify-around">
+                <div class="relative"><div class="w-2 h-10 bg-violet-300 rounded-sm"></div><div class="candle-flame absolute -top-4 left-1/2 -translate-x-1/2 w-4 h-6 bg-gradient-to-t from-orange-400 to-yellow-200 rounded-full blur-[1px]"></div></div>
+                <div class="relative"><div class="w-2 h-10 bg-violet-300 rounded-sm"></div><div class="candle-flame absolute -top-4 left-1/2 -translate-x-1/2 w-4 h-6 bg-gradient-to-t from-orange-400 to-yellow-200 rounded-full blur-[1px]"></div></div>
+                <div class="relative"><div class="w-2 h-10 bg-violet-300 rounded-sm"></div><div class="candle-flame absolute -top-4 left-1/2 -translate-x-1/2 w-4 h-6 bg-gradient-to-t from-orange-400 to-yellow-200 rounded-full blur-[1px]"></div></div>
+            </div>
+        </div>
+        <h3 id="wish-text" class="text-3xl font-playfair text-rose-500 mt-12 opacity-0 transition-opacity duration-500">Make A Wish, Sanskriti ✨</h3>
+    </section>
+
+    <!-- GIFT BOX -->
+    <section class="relative z-10 py-32 flex flex-col items-center">
+        <h2 class="text-5xl text-center font-playfair text-stone-800 mb-12">Your Special Gift</h2>
+        <div class="relative w-72 h-72 flex items-center justify-center">
+            <div id="gift-closed" class="absolute w-56 h-56 bg-gradient-to-br from-rose-400 to-violet-500 rounded-2xl shadow-2xl flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
+                <div class="absolute top-[-10px] left-1/2 -translate-x-1/2 w-16 h-16 bg-rose-300 rounded-full"></div>
+                <i data-lucide="gift" class="w-16 h-16 text-white"></i>
+            </div>
+            <div id="gift-open" class="absolute glass p-8 rounded-3xl shadow-2xl text-center scale-0 opacity-0 transition-all duration-500">
+                <h3 class="text-2xl font-playfair text-rose-500 mb-2">🏆 BEST FRIEND AWARD</h3>
+                <p class="text-stone-700 text-lg">Presented To<br><span class="text-3xl text-stone-900 my-2 block">Sanskriti</span></p>
+                <p class="text-stone-600 mt-4 text-sm">For Being:<br> My Safe Place. My Happiness. My Biggest Support. My Forever Best Friend.</p>
+                <p class="text-rose-400 mt-6">Signed,<br>Vaishnavi ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECRET HEART -->
+    <div id="secret-heart" class="fixed bottom-8 right-8 z-40 cursor-pointer w-12 h-12 bg-rose-500/30 backdrop-blur-md rounded-full flex items-center justify-center border border-rose-300/50 hover:scale-125 transition-transform">
+        <i data-lucide="heart" class="w-6 h-6 text-rose-500 fill-rose-500"></i>
+    </div>
+
+    <div id="secret-overlay" class="secret-overlay">
+        <div class="max-w-2xl text-center p-6">
+            <i data-lucide="heart" class="w-20 h-20 text-rose-400 fill-rose-400 mx-auto mb-8"></i>
+            <p class="text-2xl md:text-4xl font-playfair text-white leading-relaxed">
+                "If I could choose my best friend in every lifetime...<br>
+                Main har baar tumhe hi choose karti.<br>
+                Happy Birthday, Sanskriti.<br>
+                Thank you for these beautiful six years.<br>
+                Love You Always. ❤️"
+            </p>
+            <button id="close-secret" class="mt-8 text-rose-300 hover:text-white">Close</button>
+        </div>
+    </div>
+
+    <!-- ENDING -->
+    <section class="relative h-screen z-10 flex flex-col items-center justify-center bg-gradient-to-b from-stone-900 to-black overflow-hidden">
+        <!-- Fireworks -->
+        <div id="fireworks-container" class="absolute inset-0"></div>
+
+        <h1 class="text-5xl md:text-7xl font-playfair text-white text-center mb-8 relative z-10">
+            Happy Birthday,<br>Sanskriti ❤️
+        </h1>
+        <div class="max-w-xl text-center px-6 relative z-10">
+            <p class="text-rose-100 text-xl mb-4">
+                "Ek random 'Hii' se shuru hui story... Aaj meri life ki sabse beautiful memory ban chuki hai.
+            </p>
+            <p class="text-stone-300 text-lg">
+                Thank you for existing.<br>
+                Thank you for being YOU.
+            </p>
+            <p class="text-rose-300 font-playfair text-2xl italic mt-8">
+                Forever & Always,<br>
+                Vaishnavi 🤍
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // GSAP Register
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Loading Screen ---
+        window.addEventListener('load', () => {
+            gsap.to("#loader-text-1", { opacity: 1, duration: 1, delay: 0.5 });
+            gsap.to("#loader-text-2", { opacity: 1, duration: 1, delay: 2 });
+            
+            setTimeout(() => {
+                gsap.to("#loader", {
+                    opacity: 0,
+                    duration: 1,
+                    onComplete: () => {
+                        document.getElementById('loader').style.display = 'none';
+                        animateHero();
+                    }
+                });
+            }, 3500);
+        });
+
+        function animateHero() {
+            gsap.to(".hero-anim", {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "power2.out"
+            });
+        }
+
+        // --- Floating Petals ---
+        const petalSVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 8 8 16 12 22C16 16 16 8 12 2Z" /></svg>`;
+        for (let i = 0; i < 15; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerHTML = petalSVG;
+            petal.style.left = `${Math.random() * 100}vw`;
+            petal.style.animationDuration = `${Math.random() * 10 + 15}s`;
+            petal.style.animationDelay = `${Math.random() * 5}s`;
+            document.body.appendChild(petal);
+        }
+
+        // --- Music Player ---
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.setAttribute('data-lucide', 'play');
+            } else {
+                bgMusic.play().catch(e => console.log("Autoplay blocked"));
+                musicIcon.setAttribute('data-lucide', 'pause');
+            }
+            isPlaying = !isPlaying;
+            lucide.createIcons();
+        });
+
+        // --- Open Surprise Scroll ---
+        document.getElementById('open-surprise').addEventListener('click', () => {
+            document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // --- Story Animations ---
+        gsap.utils.toArray(".story-block").forEach((block) => {
+            gsap.from(block, {
+                opacity: 0,
+                y: 50,
+                duration: 1.2,
+                scrollTrigger: {
+                    trigger: block,
+                    start: "top 80%",
+                }
+            });
+        });
+
+        // --- 20 Reasons Grid ---
+        const reasons = [
+            "You always understand me.", "You always make me laugh.", "Tum meri safe place ho.", "Tumhari smile sabse beautiful hai.", "You're genuinely kind.", "Life tumhare bina itni beautiful nahi hoti.", "You handle my mood swings.", "Tum meri crazy side ko love karti ho.", "You never judge me.", "Tum hamesha sach bolti ho.", "You believe in me more than I do.", "Tumhari baatein sukoon deti hain.", "You make ordinary days special.", "Tumhara taste music mein perfect hai.", "You are my unpaid therapist.", "Tum mere saath sabse stupid things karti ho.", "You keep my secrets safe.", "Tum mujhe better banati ho.", "You are my 2 AM call.", "Because you're simply irreplaceable."
+        ];
+        const reasonsGrid = document.getElementById('reasons-grid');
+        reasons.forEach((reason, i) => {
+            const card = document.createElement('div');
+            card.className = "glass rounded-3xl p-8 flex flex-col justify-between min-h-[200px] hover:-translate-y-2 transition-transform";
+            card.innerHTML = `
+                <span class="text-rose-300 font-playfair text-3xl mb-4">${String(i + 1).padStart(2, '0')}</span>
+                <p class="text-stone-700 text-lg">${reason}</p>
+            `;
+            reasonsGrid.appendChild(card);
+            
+            gsap.from(card, {
+                opacity: 0,
+                y: 30,
+                duration: 0.5,
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 90%",
+                }
+            });
+        });
+
+        // --- Typewriter Letter ---
+        const letterText = `Dear Sanskriti,
+
+Kabhi kabhi sochti hu... Agar main wapas 2020 mein ja sakti... Aur phone pe woh pehla "Hii..." message dobara aata... Toh main bina soche dobara reply karti. Kyuki us ek message ne mujhe sirf ek friend nahi... Meri best friend di.
+
+Thank you har memory ke liye. Har selfie ke liye. Har hasi ke liye. Har advice ke liye. Har baar mere saath khade rehne ke liye. Thank you mujhe waise hi accept karne ke liye jaisi main hu.
+
+Happy 20th Birthday. I pray tumhari life happiness, peace, success aur endless smiles se bhari rahe. Aur chahe life hume kitna bhi busy kar de... Please kabhi hum na badlein.
+
+Forever your best friend,
+Vaishnavi ❤️`;
+        
+        const letterEl = document.getElementById('letter-text');
+        let letterStarted = false;
+
+        const typeLetter = () => {
+            if (letterStarted) return;
+            letterStarted = true;
+            letterEl.classList.remove('cursor');
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < letterText.length) {
+                    letterEl.innerHTML = letterText.substring(0, i + 1).replace(/\n/g, '<br>');
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    letterEl.classList.add('cursor');
+                }
+            }, 40);
+        };
+
+        ScrollTrigger.create({
+            trigger: "#letter-card",
+            start: "top 70%",
+            onEnter: typeLetter
+        });
+
+        // --- Cake Logic ---
+        let candlesLit = true;
+        function blowCandles() {
+            if (candlesLit) {
+                document.querySelectorAll('.candle-flame').forEach(flame => flame.style.display = 'none');
+                document.getElementById('wish-text').style.opacity = '1';
+                confetti({
+                    particleCount: 150,
+                    spread: 90,
+                    origin: { y: 0.6 }
+                });
+                candlesLit = false;
+            } else {
+                document.querySelectorAll('.candle-flame').forEach(flame => flame.style.display = 'block');
+                document.getElementById('wish-text').style.opacity = '0';
+                candlesLit = true;
+            }
+        }
+
+        // --- Gift Box Logic ---
+        const giftClosed = document.getElementById('gift-closed');
+        const giftOpen = document.getElementById('gift-open');
+        giftClosed.addEventListener('click', () => {
+            gsap.to(giftClosed, { scale: 0, opacity: 0, duration: 0.5 });
+            gsap.to(giftOpen, { scale: 1, opacity: 1, duration: 0.8, delay: 0.3 });
+        });
+
+        // --- Secret Heart ---
+        const secretOverlay = document.getElementById('secret-overlay');
+        document.getElementById('secret-heart').addEventListener('click', () => {
+            secretOverlay.style.display = 'flex';
+            gsap.fromTo(secretOverlay, {opacity: 0}, {opacity: 1, duration: 0.5});
+        });
+        document.getElementById('close-secret').addEventListener('click', () => {
+            gsap.to(secretOverlay, {
+                opacity: 0, 
+                duration: 0.5, 
+                onComplete: () => secretOverlay.style.display = 'none'
+            });
+        });
+
+        // --- Ending Fireworks ---
+        const fwContainer = document.getElementById('fireworks-container');
+        function createFirework() {
+            const fw = document.createElement('div');
+            fw.style.position = 'absolute';
+            fw.style.left = `${Math.random() * 80 + 10}%`;
+            fw.style.top = `${Math.random() * 60 + 10}%`;
+            
+            const colors = ['#F87171', '#FBBF24', '#A78BFA', '#34D399', '#60A5FA'];
+            
+            for(let i=0; i<12; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '6px';
+                particle.style.height = '6px';
+                particle.style.borderRadius = '50%';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (i * 30) * Math.PI / 180;
+                const distance = 60;
+                
+                fw.appendChild(particle);
+                
+                gsap.to(particle, {
+                    x: Math.cos(angle) * distance,
+                    y: Math.sin(angle) * distance,
+                    opacity: 0,
+                    duration: 1.5,
+                    ease: "power2.out"
+                });
+            }
+            fwContainer.appendChild(fw);
+            
+            setTimeout(() => fw.remove(), 2000);
+        }
+        
+        let fwInterval;
+        ScrollTrigger.create({
+            trigger: "#fireworks-container",
+            start: "top 80%",
+            onEnter: () => {
+                createFirework();
+                fwInterval = setInterval(createFirework, 800);
+            },
+            onLeave: () => clearInterval(fwInterval)
+        });
+
+    </script>
+</body>
+</html>
